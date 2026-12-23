@@ -87,10 +87,12 @@ make install DESTDIR="$pkgdir" PREFIX=/usr    # into a package
 make check                                    # the tests, with gjs
 ```
 
-It runs on `libsoup3` and `libsecret` with their GObject introspection data, next to the tools above.
+It runs on `libsoup3`, `libsecret` and `glycin` (`glycin-libs` on Fedora) with their GObject introspection data, next to the tools
+above.
 </details>
 
 ## Licence
 
-[GPL-2.0-or-later](LICENSE). The cover lookup started in
-[DankMaterialShell](https://github.com/AvengeMedia/DankMaterialShell), see [NOTICE](NOTICE).
+[GPL-2.0-or-later](LICENSE). I first wrote the moving covers
+[for DankMaterialShell](https://github.com/duxlabs-dev/dux-shell/pull/2918), then for
+[FormalShell](https://github.com/FormalStudio/FormalShell), my own desktop shell. This is their GNOME home.

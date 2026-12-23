@@ -2,6 +2,7 @@ import Cogl from 'gi://Cogl';
 import GdkPixbuf from 'gi://GdkPixbuf';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
+import Gly from 'gi://Gly?version=2';
 import St from 'gi://St';
 import {EventEmitter} from 'resource:///org/gnome/shell/misc/signals.js';
 
@@ -11,12 +12,12 @@ Gio._promisify(Gio.InputStream.prototype, 'read_bytes_async');
 Gio._promisify(Gio.File.prototype, 'read_async');
 Gio._promisify(Gio.Subprocess.prototype, 'communicate_utf8_async');
 Gio._promisify(Gio.Subprocess.prototype, 'wait_check_async');
-Gio._promisify(GdkPixbuf.Pixbuf, 'new_from_stream_at_scale_async', 'new_from_stream_finish');
+Gio._promisify(Gly.Loader.prototype, 'load_async');
+Gio._promisify(Gly.Image.prototype, 'next_frame_async');
 
 const STILL_SIZE = 640;
-// The box a picture is decoded into, wide enough to crop a video's thumbnail to a square.
-const DECODE_SIZE = 1280;
 const MAX_STILL_BYTES = 20 * 1024 * 1024;
+const MAX_STILL_PIXELS = 40e6;
 const CHUNK_BYTES = 256 * 1024;
 // The top bar's cover is a few dozen pixels wide, the panel's a few hundred.
 const SMALL = {size: 96, maxFps: 15};
@@ -210,8 +211,7 @@ export class Artwork extends EventEmitter {
     async _loadStill(url, cancellable) {
         if (!url)
             throw new Error('the player gives none');
-        let pixbuf = await GdkPixbuf.Pixbuf.new_from_stream_at_scale_async(await this._read(url, cancellable),
-            DECODE_SIZE, DECODE_SIZE, true, cancellable);
+        let pixbuf = await this._decode(url, cancellable);
         const side = Math.min(pixbuf.width, pixbuf.height);
         pixbuf = pixbuf.new_subpixbuf((pixbuf.width - side) >> 1, (pixbuf.height - side) >> 1, side, side);
         const size = Math.min(side, STILL_SIZE);
@@ -224,7 +224,19 @@ export class Artwork extends EventEmitter {
         this.emit('changed');
     }
 
-    /** The picture at `url`, held in memory. The player may name anything there, so it is read up to a limit. */
+    /** The picture at `url`. The player may name anything there, so its bytes and its pixels have a limit. */
+    async _decode(url, cancellable) {
+        const loader = Gly.Loader.new_for_stream(await this._read(url, cancellable));
+        loader.set_accepted_memory_formats(Gly.MemoryFormatSelection.R8G8B8 | Gly.MemoryFormatSelection.R8G8B8A8);
+        const image = await loader.load_async(cancellable);
+        if (image.get_width() * image.get_height() > MAX_STILL_PIXELS)
+            throw new Error('it is too large');
+        const frame = await image.next_frame_async(cancellable);
+        return GdkPixbuf.Pixbuf.new_from_bytes(frame.get_buf_bytes(), GdkPixbuf.Colorspace.RGB,
+            frame.get_memory_format() === Gly.MemoryFormat.R8G8B8A8, 8,
+            frame.get_width(), frame.get_height(), frame.get_stride());
+    }
+
     async _read(url, cancellable) {
         if (!/^(https?|file):\/\//.test(url))
             throw new Error('its address is not a file or a web page');

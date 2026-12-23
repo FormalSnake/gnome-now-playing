@@ -1,8 +1,10 @@
-Now Playing is GPL-2.0-or-later (see LICENSE). These parts were ported from MIT-licensed projects:
+Now Playing is GPL-2.0-or-later (see LICENSE). Two parts of it are earlier work by the same author,
+Kyan de Sutter (FormalSnake), which was published under the MIT licence below:
 
-- extension/applemusic.js: the Apple Music lookup, from DankMaterialShell
-  (https://github.com/AvengeMedia/DankMaterialShell) by way of FormalShell.
-- extension/spectrum.js: the loudness curve, from FormalShell.
+- extension/applemusic.js: the Apple Music cover lookup, written for DankMaterialShell, now Dux Shell
+  (https://github.com/duxlabs-dev/dux-shell/pull/2918), and then used in FormalShell.
+- extension/spectrum.js: the loudness curve, from FormalShell, the author's own desktop shell
+  (https://github.com/FormalStudio/FormalShell).
 
 MIT License
 

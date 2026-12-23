@@ -1,5 +1,5 @@
-// Apple Music's animated cover for an album, over the web player's undocumented API. The chain is
-// FormalShell's (crates/fs-media/src/applemusic.rs), which ported it from DankMaterialShell PR #2918 (MIT).
+// Apple Music's animated cover for an album, over the web player's undocumented API. FormalShell has the same
+// chain in crates/fs-media/src/applemusic.rs, first written for https://github.com/duxlabs-dev/dux-shell/pull/2918.
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Soup from 'gi://Soup?version=3.0';

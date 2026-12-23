@@ -184,9 +184,11 @@ export class Cider extends Service {
     }
 
     async _send(session, method, path, body) {
+        if (!await servedByUser(this._cancellable))
+            throw new Error('not running');
         const message = Soup.Message.new(method, HOST + path);
         message.add_flags(Soup.MessageFlags.NO_REDIRECT | Soup.MessageFlags.NEW_CONNECTION);
-        if (this._token && await servedByUser(this._cancellable))
+        if (this._token)
             message.request_headers.append('apptoken', this._token);
         if (body)
             message.set_request_body_from_bytes('application/json', new TextEncoder().encode(JSON.stringify(body)));
