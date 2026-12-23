@@ -42,6 +42,12 @@ the cover as well, so every album looks a little different.
 - Click the cover to jump to the app that plays it.
 - Tab, arrows and Enter reach every control.
 
+## Around the notch
+
+On a MacBook running [Aurora Silicon](https://aurorasilicon.org), the song wraps around the notch: cover and title on the
+left, spectrum on the right. The date and time move over to make room, and come back when the music stops. This needs
+Aurora Top Bar, which Aurora ships, and happens by itself.
+
 ## Works with your player
 
 Spotify, Firefox, Celluloid, and anything else that shows up in GNOME's own media controls works right away. Two apps get

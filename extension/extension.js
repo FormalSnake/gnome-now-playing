@@ -6,6 +6,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 
 import {Artwork} from './artwork.js';
+import {Notch} from './notch.js';
 import {Cover, Panel} from './panel.js';
 import {Players} from './players.js';
 import {Spectrum} from './spectrum.js';
@@ -26,6 +27,8 @@ export default class NowPlaying extends Extension {
         this.visualizer = new Visualizer(this.spectrum);
         row.add_child(this.cover.actor);
         row.add_child(this.title);
+        const gap = new St.Widget({visible: false});
+        row.add_child(gap);
         row.add_child(this.visualizer.actor);
         this.button.add_child(row);
         this.panel = new Panel(this.button.menu, this.players, this.artwork, () => this.openPreferences());
@@ -47,6 +50,7 @@ export default class NowPlaying extends Extension {
             'notify::enable-animations', () => this._syncMotion(),
             'notify::reduced-motion', () => this._syncMotion(), this);
         Main.panel.addToStatusArea(this.uuid, this.button, 0, 'right');
+        this.notch = new Notch(this.button, row, gap, this.visualizer.actor);
         this._updateCover();
     }
 
@@ -61,6 +65,7 @@ export default class NowPlaying extends Extension {
             this.artwork.setTrack(null);
             this.button.hide();
         }
+        this.notch.sync();
         this._syncMotion();
         this.panel.sync();
     }
@@ -83,6 +88,8 @@ export default class NowPlaying extends Extension {
     }
 
     disable() {
+        this.notch?.destroy();
+        this.notch = null;
         this.button?.destroy();
     }
 
