@@ -3,5 +3,6 @@
   "name": "Now Playing",
   "description": "The current track in the top bar: its cover, animated when Apple Music has one, a live spectrum, and a panel with the controls. Likes, shuffle and repeat work with Kopuz and Cider.",
   "url": "https://github.com/FormalSnake/gnome-now-playing",
+  "settings-schema": "org.gnome.shell.extensions.now-playing",
   "shell-version": ["51"]
 }

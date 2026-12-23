@@ -108,6 +108,7 @@ export class Artwork extends EventEmitter {
         this.animated = false;
         this._apple = new AppleMusic();
         this._motion = null;
+        this._movingCovers = true;
         this._playing = false;
         this._large = false;
         this._track = {artist: '', album: '', artUrl: ''};
@@ -149,6 +150,15 @@ export class Artwork extends EventEmitter {
         });
     }
 
+    /** Off keeps to the player's own picture and asks Apple Music for nothing. `player` is loaded again. */
+    setMovingCovers(on, player) {
+        if (this._movingCovers === on)
+            return;
+        this._movingCovers = on;
+        this._track = {artist: '', album: '', artUrl: ''};
+        this.setTrack(player);
+    }
+
     /** `play` moves the cover, `large` decodes it for the panel rather than for the bar. */
     setMode({play, large}) {
         if (this._playing === play && this._large === large)
@@ -167,7 +177,7 @@ export class Artwork extends EventEmitter {
             this.accent = DEFAULT_ACCENT;
             this.emit('changed');
         });
-        if (!artist || !album) {
+        if (!this._movingCovers || !artist || !album) {
             await still;
             return;
         }
