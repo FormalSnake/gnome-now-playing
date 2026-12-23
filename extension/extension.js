@@ -1,5 +1,4 @@
 import Clutter from 'gi://Clutter';
-import Pango from 'gi://Pango';
 import St from 'gi://St';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
@@ -10,6 +9,7 @@ import {Notch} from './notch.js';
 import {Cover, Panel} from './panel.js';
 import {Players} from './players.js';
 import {Spectrum} from './spectrum.js';
+import {Title} from './title.js';
 import {Visualizer} from './visualizer.js';
 
 export default class NowPlaying extends Extension {
@@ -22,8 +22,7 @@ export default class NowPlaying extends Extension {
 
         const row = new St.BoxLayout({style_class: 'np-bar'});
         this.cover = new Cover(this.artwork, true);
-        this.title = new St.Label({style_class: 'np-track', y_align: Clutter.ActorAlign.CENTER});
-        this.title.clutter_text.ellipsize = Pango.EllipsizeMode.END;
+        this.title = new Title({style_class: 'np-track', y_align: Clutter.ActorAlign.CENTER});
         this.visualizer = new Visualizer(this.spectrum);
         row.add_child(this.cover.actor);
         row.add_child(this.title);
@@ -85,6 +84,7 @@ export default class NowPlaying extends Extension {
         this.artwork.setMode({play, large: this.button.menu.isOpen});
         this.spectrum.listen(play ? player : null);
         this.visualizer.sync(play, animate);
+        this.title.sync(play, animate);
     }
 
     disable() {

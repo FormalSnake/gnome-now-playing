@@ -37,6 +37,7 @@ the cover as well, so every album looks a little different.
   </tr>
 </table>
 
+- A title too long for the bar scrolls by, so you can read all of it.
 - Seek, skip, shuffle and repeat without leaving what you're doing.
 - Like the song you're hearing, straight into your library.
 - Click the cover to jump to the app that plays it.

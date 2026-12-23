@@ -12,6 +12,8 @@
 
 .np-track {
     max-width: 168px;
+    /* Between the end of a scrolling title and its start. */
+    spacing: 2.5em;
 }
 
 .np-wave {
