@@ -1,0 +1,20 @@
+name: check
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    container: fedora:45
+    steps:
+      - run: dnf -y install gjs libsoup3 make zip git gh
+      - uses: actions/checkout@v5
+      - run: make check zip
+      - if: startsWith(github.ref, 'refs/tags/v')
+        run: gh release create "$GITHUB_REF_NAME" *.shell-extension.zip --repo "$GITHUB_REPOSITORY" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

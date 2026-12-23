@@ -1,0 +1,198 @@
+.np-bar {
+    spacing: 8px;
+}
+
+.np-thumb, .np-dark .np-cover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.np-light .np-cover {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.np-track {
+    max-width: 168px;
+}
+
+.np-wave {
+    width: 22px;
+    height: 18px;
+}
+
+/* The size and corners of Quick Settings; the surface itself is the theme's. */
+.popup-menu-content.np-panel {
+    width: 364px;
+    padding: 0;
+    border-radius: 36px;
+}
+
+.np-content {
+    padding: 18px;
+    border-radius: 35px;
+}
+
+.np-header {
+    spacing: 16px;
+}
+
+.np-seek-row {
+    margin-top: 6px;
+}
+
+.np-open, .np-seek-row {
+    border-radius: 14px;
+    border: 2px solid transparent;
+}
+
+.np-open:hover {
+    box-shadow: 0 0 0 2px -st-accent-color;
+}
+
+.np-title {
+    font-size: 1.2em;
+    font-weight: bold;
+    max-height: 2.7em;
+}
+
+.np-artist {
+    margin-top: 3px;
+}
+
+.np-album {
+    margin-top: 2px;
+    font-size: 0.93em;
+}
+
+.slider.np-seek {
+    min-height: 24px;
+}
+
+.slider.np-seek.np-readonly {
+    -slider-handle-radius: 0;
+}
+
+.np-times {
+    min-height: 24px;
+    font-size: 0.84em;
+    font-feature-settings: "tnum";
+}
+
+.np-controls {
+    spacing: 12px;
+    margin-top: 4px;
+}
+
+.np-mode {
+    width: 40px;
+    height: 40px;
+}
+
+.icon-button.np-control {
+    padding: 0;
+    width: 36px;
+    height: 36px;
+}
+
+.np-content .np-button {
+    border: 2px solid transparent;
+    background-color: transparent;
+    color: inherit;
+}
+
+.np-dark .np-control:checked, .np-dark .np-connect {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.np-light .np-control:checked, .np-light .np-connect {
+    background-color: rgba(0, 0, 0, 0.14);
+}
+
+.np-dark .np-button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.np-light .np-button:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.np-dark .np-control:checked {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+
+.np-light .np-control:checked {
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55);
+}
+
+.np-source {
+    min-height: 20px;
+    /* Reserve the same space for an hours-long timestamp on either side. */
+    margin: 0 6em;
+    padding: 0 6px;
+    border-radius: 12px;
+}
+
+.np-source-label {
+    spacing: 4px;
+}
+
+.np-connect {
+    margin-top: 10px;
+    padding: 6px 10px;
+    border-radius: 20px;
+}
+
+.np-source-name {
+    spacing: 8px;
+}
+
+.np-sources {
+    margin-top: 4px;
+    max-height: 240px;
+    -st-vfade-offset: 18px;
+}
+
+.np-choice {
+    padding: 6px 10px;
+    border-radius: 14px;
+}
+
+.np-source-track {
+    font-size: 0.9em;
+}
+
+.icon-button.np-toggle {
+    width: 48px;
+    height: 48px;
+}
+
+.np-control StIcon {
+    icon-size: 16px;
+}
+
+.np-toggle StIcon {
+    icon-size: 24px;
+}
+
+.np-light .np-button:focus, .np-light .np-open:focus, .np-light .np-seek-row:focus {
+    border-color: rgba(0, 0, 0, 0.8);
+}
+
+.np-dark .np-button:focus, .np-dark .np-open:focus, .np-dark .np-seek-row:focus {
+    border-color: rgba(255, 255, 255, 0.8);
+}
+
+.np-content .np-toggle:hover {
+    box-shadow: 0 0 0 4px rgba(128, 128, 128, 0.35);
+}
+
+.np-content .np-toggle:focus {
+    box-shadow: 0 0 0 3px -st-accent-color;
+}
+
+.np-thumb StIcon {
+    icon-size: 13px;
+}
+
+.np-cover StIcon {
+    icon-size: 40px;
+}
