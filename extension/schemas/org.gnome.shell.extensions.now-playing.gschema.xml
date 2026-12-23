@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.now-playing" path="/org/gnome/shell/extensions/now-playing/">
+    <key name="moving-covers" type="b">
+      <default>true</default>
+      <summary>Moving covers</summary>
+      <description>Look the album up at Apple Music and play its moving cover, if it has one.</description>
+    </key>
+  </schema>
+</schemalist>

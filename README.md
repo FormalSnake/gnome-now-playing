@@ -24,6 +24,9 @@ Apple Music has looping video covers for a lot of albums. Now Playing finds the 
 panel and in the top bar, whichever app the music comes from. The colour of the spectrum and the seek bar comes from
 the cover as well, so every album looks a little different.
 
+Finding them sends the artist and album to Apple Music. If you'd rather not, switch **Moving covers** off in the preferences,
+and you see the cover your player gives.
+
 ## Everything in one panel
 
 <table>

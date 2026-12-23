@@ -14,6 +14,7 @@ import {Visualizer} from './visualizer.js';
 
 export default class NowPlaying extends Extension {
     enable() {
+        this.settings = this.getSettings();
         this.players = new Players();
         this.artwork = new Artwork();
         this.spectrum = new Spectrum();
@@ -36,6 +37,7 @@ export default class NowPlaying extends Extension {
         this.players.connect('sources', () => this.panel.syncSources());
         this.players.connect('position', () => this.panel.updateTime());
         this.artwork.connect('changed', () => this._updateCover());
+        this.settings.connectObject('changed::moving-covers', () => this._syncMovingCovers(), this);
         this.button.menu.connect('open-state-changed', () => {
             this._syncMotion();
             this.panel.sync();
@@ -48,6 +50,7 @@ export default class NowPlaying extends Extension {
         St.Settings.get().connectObject(
             'notify::enable-animations', () => this._syncMotion(),
             'notify::reduced-motion', () => this._syncMotion(), this);
+        this._syncMovingCovers();
         Main.panel.addToStatusArea(this.uuid, this.button, 0, 'right');
         this.notch = new Notch(this.button, row, gap, this.visualizer.actor);
         this._updateCover();
@@ -75,6 +78,11 @@ export default class NowPlaying extends Extension {
         this.panel.updateCover(this.artwork);
     }
 
+    _syncMovingCovers() {
+        const player = this.players.current;
+        this.artwork.setMovingCovers(this.settings.get_boolean('moving-covers'), player?.title ? player : null);
+    }
+
     _syncMotion() {
         const player = this.players.current;
         const settings = St.Settings.get();
@@ -97,11 +105,12 @@ export default class NowPlaying extends Extension {
         global.display.disconnectObject(this);
         Main.layoutManager.disconnectObject(this);
         St.Settings.get().disconnectObject(this);
+        this.settings.disconnectObject(this);
         this.visualizer.stop();
         this.artwork.destroy();
         this.spectrum.destroy();
         this.players.destroy();
         this.button = this.title = this.cover = this.panel = this.visualizer = null;
-        this.artwork = this.spectrum = this.players = null;
+        this.artwork = this.spectrum = this.players = this.settings = null;
     }
 }
