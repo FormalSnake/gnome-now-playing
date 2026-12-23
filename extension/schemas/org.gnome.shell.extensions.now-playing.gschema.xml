@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.now-playing" path="/org/gnome/shell/extensions/now-playing/">
+    <key name="wrap-notch" type="b">
+      <default>true</default>
+      <summary>Wrap around the notch</summary>
+      <description>When off, the button has the same place and look on every screen.</description>
+    </key>
+    <key name="show-title" type="b">
+      <default>true</default>
+      <summary>Show the song title in the top bar</summary>
+      <description>Around the notch the title is never in the bar. It appears under it while the pointer is on the button.</description>
+    </key>
+  </schema>
+</schemalist>

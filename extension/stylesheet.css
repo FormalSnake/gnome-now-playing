@@ -16,6 +16,16 @@
     spacing: 2.5em;
 }
 
+/* Everything else is the label of the dash, as the theme draws it. */
+.np-hint {
+    margin-top: 6px;
+}
+
+.np-hint-title {
+    max-width: 420px;
+    spacing: 2.5em;
+}
+
 .np-wave {
     width: 22px;
     height: 18px;

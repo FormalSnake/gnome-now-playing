@@ -45,9 +45,12 @@ the cover as well, so every album looks a little different.
 
 ## Around the notch
 
-On a MacBook running [Aurora Silicon](https://aurorasilicon.org), the song wraps around the notch: cover and title on the
-left, spectrum on the right. The date and time move over to make room, and come back when the music stops. This needs
-Aurora Top Bar, which Aurora ships, and happens by itself.
+On a MacBook running [Aurora Silicon](https://aurorasilicon.org), the song wraps around the notch: cover on the left,
+spectrum on the right. Hover over it and the title slides out from under the bar. The date and time move over to make
+room, and come back when the music stops. This needs Aurora Top Bar, which Aurora ships, and happens by itself.
+
+Rather have the song look the same on every screen? Turn off **Wrap around the notch** in the preferences. **Show the song
+title** is there too, for a bar with only the cover and the spectrum.
 
 ## Works with your player
 

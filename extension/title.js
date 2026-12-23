@@ -57,7 +57,7 @@ class NowPlayingTitle extends St.Widget {
 
     // A round that has begun finishes when the music pauses.
     sync(playing, animate) {
-        this._playing = playing;
+        this._playing = playing && animate;
         if (!animate || (!playing && !this._timeline.is_playing()))
             this._reset();
         this._start();

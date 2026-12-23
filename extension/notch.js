@@ -38,20 +38,23 @@ class NowPlayingIsland extends St.Widget {
 // Wraps the button around the notch while Aurora Top Bar has one in the bar. That extension knows
 // the notch and lays out the date and time beside it, so both come from its private methods.
 export class Notch {
-    constructor(button, row, gap, tail) {
-        Object.assign(this, {_button: button, _row: row, _gap: gap, _tail: tail});
+    constructor(settings, button, row, gap, tail) {
+        Object.assign(this, {_settings: settings, _button: button, _row: row, _gap: gap, _tail: tail});
         this._island = new Island({y_expand: true});
         this._injections = new InjectionManager();
         Main.extensionManager.connectObject('extension-state-changed', (_manager, extension) => {
             if (extension.uuid === TOPBAR)
                 this._attach(extension);
         }, this);
+        settings.connectObject('changed::wrap-notch',
+            () => this._attach(Main.extensionManager.lookup(TOPBAR)), this);
         St.ThemeContext.get_for_stage(global.stage).connectObject('changed', () => this.sync(), this);
         this._attach(Main.extensionManager.lookup(TOPBAR));
     }
 
     _attach(extension) {
-        const topbar = extension?.state === ExtensionState.ACTIVE ? extension.stateObj : null;
+        const wrap = this._settings.get_boolean('wrap-notch');
+        const topbar = wrap && extension?.state === ExtensionState.ACTIVE ? extension.stateObj : null;
         if (topbar === this._topbar)
             return;
         this._detach();
@@ -133,6 +136,7 @@ export class Notch {
 
     destroy() {
         Main.extensionManager.disconnectObject(this);
+        this._settings.disconnectObject(this);
         St.ThemeContext.get_for_stage(global.stage).disconnectObject(this);
         this._detach();
         this._island.destroy();
