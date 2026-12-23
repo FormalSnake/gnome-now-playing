@@ -211,11 +211,14 @@ export class Artwork extends EventEmitter {
     async _loadStill(url, cancellable) {
         if (!url)
             throw new Error('the player gives none');
-        let pixbuf = await this._decode(url, cancellable);
-        const side = Math.min(pixbuf.width, pixbuf.height);
-        pixbuf = pixbuf.new_subpixbuf((pixbuf.width - side) >> 1, (pixbuf.height - side) >> 1, side, side);
+        const whole = await this._decode(url, cancellable);
+        const {width, height} = whole;
+        const side = Math.min(width, height);
         const size = Math.min(side, STILL_SIZE);
-        pixbuf = pixbuf.scale_simple(size, size, GdkPixbuf.InterpType.BILINEAR);
+        const scale = size / side;
+        const pixbuf = GdkPixbuf.Pixbuf.new(GdkPixbuf.Colorspace.RGB, whole.has_alpha, 8, size, size);
+        whole.scale(pixbuf, 0, 0, size, size, (side - width) * scale / 2, (side - height) * scale / 2, scale, scale,
+            GdkPixbuf.InterpType.BILINEAR);
         this._show(pixbuf.read_pixel_bytes().toArray(), size, pixbuf.rowstride,
             pixbuf.has_alpha ? Cogl.PixelFormat.RGBA_8888 : Cogl.PixelFormat.RGB_888);
         this._frameSize = size;
