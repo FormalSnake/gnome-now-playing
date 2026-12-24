@@ -181,7 +181,8 @@ export class Spectrum {
         let odd = null;
         for (;;) {
             const bytes = await stdout.read_bytes_async(4096, GLib.PRIORITY_DEFAULT, cancellable);
-            if (bytes.get_size() === 0)
+            // A read that had finished when the capture was stopped still returns its block.
+            if (cancellable.is_cancelled() || bytes.get_size() === 0)
                 return;
             let chunk = bytes.toArray();
             if (odd !== null)
