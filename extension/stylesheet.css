@@ -111,28 +111,38 @@
     color: inherit;
 }
 
-.np-dark .np-control:checked, .np-dark .np-connect {
+.np-dark .np-control:checked StIcon, .np-dark .np-connect {
     background-color: rgba(255, 255, 255, 0.14);
 }
 
-.np-light .np-control:checked, .np-light .np-connect {
+.np-light .np-control:checked StIcon, .np-light .np-connect {
     background-color: rgba(0, 0, 0, 0.14);
 }
 
-.np-dark .np-button:hover {
+.np-dark .np-button:hover, .np-dark .np-control:checked:hover StIcon {
     background-color: rgba(255, 255, 255, 0.1);
 }
 
-.np-light .np-button:hover {
+.np-light .np-button:hover, .np-light .np-control:checked:hover StIcon {
     background-color: rgba(0, 0, 0, 0.1);
 }
 
-.np-dark .np-control:checked {
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+/* The icon draws the circle: it fills the button inside the border that is the focus ring, 16 + 2 * (9 + 1).
+   An inset shadow on the button has too small a radius on its inner edge, so that ring is thicker on the diagonals. */
+.np-content .np-control:checked, .np-content .np-control:checked:hover {
+    background-color: transparent;
+    /* High contrast sets one. */
+    box-shadow: none;
 }
 
-.np-light .np-control:checked {
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55);
+.np-control:checked StIcon {
+    padding: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 18px;
+}
+
+.np-light .np-control:checked StIcon {
+    border-color: rgba(0, 0, 0, 0.55);
 }
 
 .np-source {
@@ -191,6 +201,11 @@
 
 .np-dark .np-button:focus, .np-dark .np-open:focus, .np-dark .np-seek-row:focus {
     border-color: rgba(255, 255, 255, 0.8);
+}
+
+/* The theme's focus ring is such an inset shadow; the border above is the ring here. */
+.np-content .np-button:focus {
+    box-shadow: none;
 }
 
 .np-content .np-toggle:hover {
